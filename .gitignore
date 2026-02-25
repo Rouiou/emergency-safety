@@ -1,0 +1,43 @@
+# ========== 只上传 baseline / advance / frontend ==========
+# 忽略根目录下除以下三个文件夹外的所有内容
+/*
+!.gitignore
+!README.md
+!baseline/
+!advance/
+!frontend/
+
+# 确保三个文件夹下的内容被追踪（配合上面使用）
+!baseline/**
+!advance/**
+!frontend/**
+
+# ========== 三个文件夹内需要忽略的内容 ==========
+# 环境与密钥（勿提交）
+.env
+.env.local
+*.local
+
+# 依赖与构建
+node_modules/
+**/node_modules/
+dist/
+dist-ssr/
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# 缓存与生成文件（按需可删掉某行以提交）
+embedding_cache_remote/
+**/embedding_cache_remote/
+*.csv
+!**/.env.example
+
+# 系统与编辑器
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.log
+*.log.*

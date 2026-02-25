@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 现代蓝色主题 - 应急安全平台 */
+    --primary: 30 64 175;        /* #1E40AF */
+    --secondary: 59 130 246;     /* #3B82F6 */
+    --accent: 245 158 11;        /* #F59E0B */
+
+    --background: 248 250 252;  /* #F8FAFC */
+    --foreground: 30 58 138;     /* #1E3A8A */
+
+    --card: 255 255 255;         /* #FFFFFF */
+    --card-foreground: 30 58 138;
+
+    --muted: 241 245 249;       /* #F1F5F9 */
+    --muted-foreground: 100 116 139; /* #64748B */
+
+    --border: 226 232 240;      /* #E2E8F0 */
+    --input: 226 232 240;
+
+    --success: 34 197 94;       /* #22C55E */
+    --warning: 245 158 11;      /* #F59E0B */
+    --danger: 239 68 68;        /* #EF4444 */
+    --info: 59 130 246;         /* #3B82F6 */
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/70 backdrop-blur-xl border border-white/10;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 50%, #1E3A8A 100%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+}
